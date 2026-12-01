@@ -3,7 +3,8 @@ import tempfile
 from pathlib import Path
 
 _tmp = tempfile.mkdtemp()
-os.environ["DATABASE_URL"] = f"sqlite:///{_tmp}/test.db"
+# Set TEST_DATABASE_URL to run against PostgreSQL; tables are dropped and recreated.
+os.environ["DATABASE_URL"] = os.getenv("TEST_DATABASE_URL", f"sqlite:///{_tmp}/test.db")
 os.environ["ADMIN_KEY"] = "test-key"
 os.environ["ENABLE_SCHEDULER"] = "0"
 os.environ["IMPORT_DIR"] = f"{_tmp}/imports"
@@ -18,6 +19,8 @@ H = {"X-Admin-Key": "test-key"}
 
 @pytest.fixture(scope="module")
 def client():
+    from app.db import Base, engine
+    Base.metadata.drop_all(engine)
     with TestClient(app) as c:
         yield c
 

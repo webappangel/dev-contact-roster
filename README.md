@@ -85,3 +85,11 @@ cd backend && python -m pytest -q
 | GET | `/api/export.csv`, `/api/export.xlsx` | admin |
 
 Admin calls send the header `X-Admin-Key`. Interactive docs: `http://localhost:8000/docs`.
+
+### Tests on PostgreSQL
+
+```bash
+TEST_DATABASE_URL=postgresql+psycopg://user:pass@localhost:5432/roster_test python -m pytest -q
+```
+
+The test run drops and recreates the tables in that database, so point it at a throwaway database.
