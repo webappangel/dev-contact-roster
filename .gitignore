@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.db
+backend/imports/*.csv
+backend/imports/done/
+node_modules/
+dist/
+dist-demo/
+.env
+.env.local
